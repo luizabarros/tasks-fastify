@@ -9,5 +9,8 @@ else
   ./node_modules/.bin/prisma migrate dev --name init --skip-seed
 fi
 
+echo "Generating Prisma client..."
+./node_modules/.bin/prisma generate
+
 echo "Starting server..."
 exec pnpm dev
