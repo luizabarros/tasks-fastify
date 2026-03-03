@@ -3,8 +3,11 @@ RUN npm install -g pnpm
 WORKDIR /app
 
 FROM base AS dev
+COPY package.json pnpm-lock.yaml* ./
+RUN pnpm install
+COPY . .
 EXPOSE 3000
-CMD ["pnpm", "dev"]
+CMD ["pnpm", "dev", "--turbopack"]
 
 FROM base AS builder
 COPY package.json pnpm-lock.yaml* ./
