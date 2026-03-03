@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DocumentStatus {
+  pending
+  signed
+}
+
+model Document {
+  id          String         @id @default(uuid())
+  title       String
+  description String
+  status      DocumentStatus @default(pending)
+  created_at  DateTime       @default(now())
+
+  @@map("documents")
+}
