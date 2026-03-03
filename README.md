@@ -229,3 +229,12 @@ Trade-off: adding new dependencies requires rebuilding the image (`docker compos
 `prisma generate` runs on every container startup via `entrypoint.sh`. This ensures the Prisma Client is always in sync with the schema, even after schema changes that don't require a new migration. Without this, the client can get out of sync when the `prisma/` directory is mounted as a volume.
 
 Trade-off: adds ~1-2 seconds to startup time.
+
+---
+
+## Future Improvements
+
+- **Authentication** — JWT-based auth with refresh tokens. Each document would be scoped to a user.
+- **Pagination** — the `GET /api/documents` endpoint currently returns all records. Cursor-based pagination would be needed at scale.
+- **E2E tests** — Playwright for critical user flows (create, sign, delete).
+- **CI/CD** — GitHub Actions pipeline running lint, type-check, and unit tests on every pull request.
