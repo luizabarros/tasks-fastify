@@ -4,9 +4,9 @@ set -e
 echo "Running database migrations..."
 
 if [ -d "prisma/migrations" ] && [ "$(ls -A prisma/migrations)" ]; then
-  npx prisma migrate deploy
+  ./node_modules/.bin/prisma migrate deploy
 else
-  npx prisma migrate dev --name init --skip-seed
+  ./node_modules/.bin/prisma migrate dev --name init --skip-seed
 fi
 
 echo "Starting server..."

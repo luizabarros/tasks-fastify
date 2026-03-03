@@ -4,8 +4,7 @@ WORKDIR /app
 
 FROM base AS dev
 COPY package.json pnpm-lock.yaml* ./
-RUN pnpm install --modules-dir /deps/node_modules
-ENV NODE_PATH=/deps/node_modules
+RUN pnpm install
 COPY . .
 EXPOSE 3333
 CMD ["pnpm", "dev"]
@@ -14,7 +13,6 @@ FROM base AS builder
 COPY package.json pnpm-lock.yaml* ./
 RUN pnpm install --frozen-lockfile
 COPY . .
-RUN pnpm db:generate
 RUN pnpm build
 
 FROM node:20-alpine AS prod
