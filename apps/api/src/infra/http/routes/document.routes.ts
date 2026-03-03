@@ -9,21 +9,21 @@ import {
 } from '@infra/http/controllers/document.controller.js'
 import { z } from 'zod'
 
+const documentSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+  status: z.enum(['pending', 'signed']),
+  created_at: z.coerce.string(),
+})
+
 export async function documentRoutes(app: FastifyInstance): Promise<void> {
   app.post(
     '/documents',
     {
       schema: {
         body: createDocumentSchema,
-        response: {
-          201: z.object({
-            id: z.string(),
-            title: z.string(),
-            description: z.string(),
-            status: z.enum(['pending', 'signed']),
-            created_at: z.string(),
-          }),
-        },
+        response: { 201: documentSchema },
       },
     },
     createDocumentController,
@@ -33,17 +33,7 @@ export async function documentRoutes(app: FastifyInstance): Promise<void> {
     '/documents',
     {
       schema: {
-        response: {
-          200: z.array(
-            z.object({
-              id: z.string(),
-              title: z.string(),
-              description: z.string(),
-              status: z.enum(['pending', 'signed']),
-              created_at: z.string(),
-            }),
-          ),
-        },
+        response: { 200: z.array(documentSchema) },
       },
     },
     listDocumentsController,
@@ -55,15 +45,7 @@ export async function documentRoutes(app: FastifyInstance): Promise<void> {
       schema: {
         params: z.object({ id: z.string().uuid() }),
         body: updateDocumentStatusSchema,
-        response: {
-          200: z.object({
-            id: z.string(),
-            title: z.string(),
-            description: z.string(),
-            status: z.enum(['pending', 'signed']),
-            created_at: z.string(),
-          }),
-        },
+        response: { 200: documentSchema },
       },
     },
     updateDocumentStatusController,
